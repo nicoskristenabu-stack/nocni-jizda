@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stáhnout Noční jízdu</title><link rel="icon" href="ikona.png">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#f3f1f7;background:#0b0a14 url(pozadi.jpg) center/cover fixed;font:17px/1.5 "Segoe UI",system-ui,sans-serif}
+main{min-height:100vh;padding:7vh 6vw;background:linear-gradient(90deg,#0b0a14f2 0,#0b0a14d9 45%,#0b0a1433 100%)}
+.w{max-width:33rem}h1{font-size:clamp(2.4rem,7vw,4rem);line-height:1;margin:0 0 .4em;font-weight:800;letter-spacing:-.02em}
+p{margin:0 0 1.4em}button{font:inherit;font-weight:700;font-size:1.15rem;color:#160a02;background:#ff7a1c;border:0;border-radius:.5rem;padding:.85em 1.4em;cursor:pointer}
+button:hover{background:#ff9446}button:disabled{background:#6b6478;color:#e9e6ef;cursor:default}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+progress{display:block;width:100%;height:.6rem;margin:1.2rem 0 .4rem;accent-color:#ff7a1c}#st{min-height:1.5em;margin:.6rem 0 1.6rem}
+ol{padding-left:1.3em;margin:0 0 1.6em}li{margin:.45em 0}h2{font-size:1.15rem;margin:0 0 .5em}a{color:#ffb27a}
+@media(max-width:700px){main{background:#0b0a14e0}}
+</style></head><body><main><div class="w">
+<h1>Noční jízda</h1><p>Závodní hra do počítače s Windows 10 nebo 11. <span id="info"></span></p>
+<button id="b" disabled>Stáhnout hru</button><progress id="p" max="1" value="0" hidden></progress><p id="st" role="status"></p>
+<h2>Po stažení</h2>
+<ol><li>Na stažený soubor klikni pravým tlačítkem a zvol <b>Extrahovat vše</b>.</li><li>V rozbalené složce spusť <b>Nocni jizda.exe</b>.</li><li>Program není podepsaný. Když Windows ukáže varování, klikni na <b>Další informace</b> a <b>Přesto spustit</b>.</li></ol>
+<p>Nechceš nic stahovat? <a href="../">Hraj v prohlížeči</a>.</p>
+<noscript>Stahování potřebuje zapnutý JavaScript.</noscript>
+</div></main><script>
+const $=i=>document.getElementById(i),mb=n=>Math.round(n/1e6)+' MB';let V=null,url=null;
+const say=t=>{$('st').textContent=t};
+const save=()=>{const a=document.createElement('a');a.href=url;a.download='Nocni-jizda-'+V.verze+'.zip';document.body.append(a);a.click();a.remove()};
+async function info(){const r=await fetch('data/verze.json',{cache:'no-store'});if(!r.ok)throw 0;V=await r.json();$('info').textContent='Verze '+V.verze+', '+mb(V.velikost)+'.'}
+async function part(f,add){for(let k=0;;k++){let got=0;try{const r=await fetch('data/'+f.soubor+'?v='+V.sha256.slice(0,12));if(!r.ok)throw 0;const rd=r.body.getReader(),c=[];for(;;){const{done,value}=await rd.read();if(done)break;c.push(value);got+=value.length;add(value.length)}if(got!==f.velikost)throw 0;return new Blob(c)}catch(e){add(-got);if(k>1)throw e;await new Promise(r=>setTimeout(r,1500))}}}
+$('b').onclick=async()=>{if(url)return save();$('b').disabled=true;$('p').hidden=false;try{await info();let n=0;const add=x=>{n+=x;$('p').value=n/V.velikost;say('Stahuje se '+mb(n)+' z '+mb(V.velikost)+'. Nech stránku otevřenou.')},bl=[];
+for(const f of V.casti)bl.push(await part(f,add));say('Kontroluje se stažený soubor.');const z=new Blob(bl,{type:'application/zip'}),h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await z.arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('');if(h!==V.sha256)throw 0;
+url=URL.createObjectURL(z);save();say('Hotovo. Soubor najdeš ve složce Stažené soubory.');$('b').textContent='Uložit znovu'}catch(e){$('p').hidden=true;say('Stažení se nepovedlo. Zkontroluj internet a zkus to znovu.')}$('b').disabled=false};
+info().then(()=>{$('b').disabled=false},()=>say('Stránka se nenačetla celá. Obnov ji.'));
+</script></body></html>

@@ -1,0 +1,27 @@
+{
+ "verze": "1.6.6",
+ "velikost": 156313023,
+ "sha256": "c33f0749c2484867f18c26506dec78119b5d00fd6bccf6d7471088ed8c7438fa",
+ "casti": [
+  {
+   "soubor": "zaklad-1.bin",
+   "velikost": 45000000
+  },
+  {
+   "soubor": "zaklad-2.bin",
+   "velikost": 45000000
+  },
+  {
+   "soubor": "zaklad-3.bin",
+   "velikost": 45000000
+  },
+  {
+   "soubor": "zaklad-4.bin",
+   "velikost": 10697700
+  },
+  {
+   "soubor": "hra-1.6.6.bin",
+   "velikost": 10615323
+  }
+ ]
+}
