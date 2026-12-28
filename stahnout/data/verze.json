@@ -1,7 +1,7 @@
 {
- "verze": "1.6.6",
- "velikost": 156313023,
- "sha256": "c33f0749c2484867f18c26506dec78119b5d00fd6bccf6d7471088ed8c7438fa",
+ "verze": "1.6.8",
+ "velikost": 156316117,
+ "sha256": "331943d01e4c5c6d88bc901a9418d3b514827bb40e643e4af858f3eb50b79e48",
  "casti": [
   {
    "soubor": "zaklad-1.bin",
@@ -20,8 +20,8 @@
    "velikost": 10697700
   },
   {
-   "soubor": "hra-1.6.6.bin",
-   "velikost": 10615323
+   "soubor": "hra-1.6.8.bin",
+   "velikost": 10618417
   }
  ]
 }
