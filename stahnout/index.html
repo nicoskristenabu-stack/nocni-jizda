@@ -2,7 +2,7 @@
 <html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stáhnout Noční jízdu</title><link rel="icon" href="ikona.png">
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#f3f1f7;background:#0b0a14 url(pozadi.jpg) center/cover fixed;font:17px/1.5 "Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;color:#f3f1f7;background:#0b0a14 url(pozadi.jpg) center/cover fixed;font:17px/1.5 "Segoe UI",system-ui,sans-serif}
 main{min-height:100vh;padding:7vh 6vw;background:linear-gradient(90deg,#0b0a14f2 0,#0b0a14d9 45%,#0b0a1433 100%)}
 .w{max-width:33rem}h1{font-size:clamp(2.4rem,7vw,4rem);line-height:1;margin:0 0 .4em;font-weight:800;letter-spacing:-.02em}
 p{margin:0 0 1.4em}button{font:inherit;font-weight:700;font-size:1.15rem;color:#160a02;background:#ff7a1c;border:0;border-radius:.5rem;padding:.85em 1.4em;cursor:pointer}
@@ -18,7 +18,7 @@ ol{padding-left:1.3em;margin:0 0 1.6em}li{margin:.45em 0}h2{font-size:1.15rem;ma
 <p>Nechceš nic stahovat? <a href="../">Hraj v prohlížeči</a>.</p>
 <noscript>Stahování potřebuje zapnutý JavaScript.</noscript>
 </div></main><script>
-const $=i=>document.getElementById(i),mb=n=>Math.round(n/1e6)+' MB';let V=null,url=null;
+const $=i=>document.getElementById(i),mb=n=>Math.round(n/1e6)+"\u00a0MB";let V=null,url=null;
 const say=t=>{$('st').textContent=t};
 const save=()=>{const a=document.createElement('a');a.href=url;a.download='Nocni-jizda-'+V.verze+'.zip';document.body.append(a);a.click();a.remove()};
 async function info(){const r=await fetch('data/verze.json',{cache:'no-store'});if(!r.ok)throw 0;V=await r.json();$('info').textContent='Verze '+V.verze+', '+mb(V.velikost)+'.'}
